@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arjun the Archer – Dodge. Aim. Release.</title>
+<meta name="description" content="A roguelite archery game set in the Mahabharata. Dodge Kaurava warriors, stop to aim, and fire divine astras. Free on Google Play.">
+<meta property="og:title" content="Arjun the Archer">
+<meta property="og:description" content="Dodge. Aim. Release. Roguelite archery from the world of the Mahabharata.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏹</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#150b2e; --dusk:#2b1245; --plum:#4a1d5c; --ember:#e8501f;
+  --saffron:#ffa31a; --gold:#ffd36b; --ink:#fff4e0; --muted:#d6c3b4;
+  --display:"Yatra One","Palatino Linotype",Georgia,serif;
+  --body:"Hind",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;
+  padding:max(1.5rem,env(safe-area-inset-top)) 0 max(3rem,env(safe-area-inset-bottom))}
+.hero-bg{position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(60% 45% at 78% 62%,rgba(255,163,26,.55) 0%,rgba(232,80,31,.25) 40%,transparent 72%),
+  linear-gradient(180deg,#150b2e 0%,#2b1245 45%,#4a1d5c 72%,#8a2d3b 100%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(21,11,46,.45) 0%,rgba(21,11,46,.1) 40%,rgba(21,11,46,.94) 100%)}
+.scene{position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+.sun{fill:var(--saffron);opacity:.9}
+.ridge{fill:#1a0d33}
+.target circle{fill:none;stroke:var(--gold);stroke-width:4}
+.target circle:nth-child(2){stroke:var(--ember)}
+.target circle:nth-child(3){fill:var(--gold);stroke:none}
+.bow{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}
+.string{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.arrow{transform-box:fill-box;animation:shoot 1.5s .5s cubic-bezier(.55,.05,.35,1) both}
+.arrow line{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.arrow polygon{fill:var(--saffron)}
+@keyframes shoot{from{transform:translateX(-30px);opacity:0}8%{opacity:1}to{transform:translateX(640px)}}
+.brand{position:absolute;top:max(1.25rem,env(safe-area-inset-top));left:0;right:0}
+.brand .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand b{font:400 1.5rem var(--display);letter-spacing:.01em}
+.brand a{font-weight:700;font-size:.95rem;text-decoration:none;border-bottom:2px solid var(--saffron)}
+h1{font:400 clamp(3.2rem,11vw,7.25rem)/.95 var(--display);max-width:10ch;text-shadow:0 4px 0 rgba(232,80,31,.55)}
+.lede{max-width:34rem;margin:1.25rem 0 1.75rem;font-size:1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:.6rem;
+  background:var(--saffron);color:#2a1100;font:700 1.05rem var(--body);text-decoration:none;
+  box-shadow:0 6px 0 #a85d00;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #a85d00}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 #a85d00}
+.hero small{display:block;margin-top:1rem;color:var(--muted);font-size:.9rem}
+
+/* SECTIONS */
+section{padding:clamp(3.5rem,9vw,6.5rem) 0}
+h2{font:400 clamp(2rem,5vw,3.25rem)/1.05 var(--display);margin-bottom:2rem}
+.play{background:var(--dusk)}
+.steps{display:grid;list-style:none;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:3.5rem 1fr;gap:1rem;padding:1.4rem 0;border-top:2px solid rgba(255,211,107,.22);counter-increment:s}
+.steps li::before{content:counter(s);font:400 2.4rem/1 var(--display);color:var(--saffron)}
+.steps strong{display:block;font-size:1.2rem;margin-bottom:.15rem}
+.steps span{color:var(--muted)}
+.feat{display:grid;gap:0 3rem;grid-template-columns:1fr}
+.feat div{padding:1.25rem 0;border-top:2px solid rgba(255,211,107,.22)}
+.feat h3{font:400 1.3rem var(--display);color:var(--gold);margin-bottom:.2rem}
+.feat p{color:var(--muted)}
+.astras{background:#1d0f3a}
+.astras ul{list-style:none;padding:0;display:grid;gap:0 3rem;grid-template-columns:1fr}
+.astras li{padding:1.1rem 0;border-top:2px solid rgba(255,211,107,.22)}
+.astras b{font:400 1.25rem var(--display);color:var(--saffron);display:block}
+.astras span{color:var(--muted)}
+.final{text-align:center;background:linear-gradient(180deg,var(--night) 0%,#5a1f3d 100%)}
+.final h2{margin-inline:auto;max-width:14ch}
+.final p{color:var(--muted);margin:0 auto 1.75rem;max-width:30rem}
+footer{padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem;background:#0d061d}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between}
+footer a{text-underline-offset:3px}
+
+@media (min-width:760px){
+  .feat,.astras ul{grid-template-columns:1fr 1fr}
+  .play .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start}
+  .play h2{margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .arrow{animation:none;transform:translateX(640px)}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <!-- Optional: put a gameplay clip next to this file as gameplay.mp4 / gameplay.webm.
+       If missing, the dusk scene below is shown instead. -->
+  <video id="bgvid" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="gameplay.webm" type="video/webm">
+    <source src="gameplay.mp4" type="video/mp4">
+  </video>
+  <svg class="scene" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle class="sun" cx="1010" cy="640" r="150"/>
+    <path class="ridge" d="M0 780 L170 700 L330 760 L520 670 L720 770 L900 700 L1100 770 L1280 710 L1280 960 L0 960Z"/>
+    <g class="target" transform="translate(1030 470)">
+      <circle r="70"/><circle r="42"/><circle r="14"/>
+    </g>
+    <g transform="translate(250 470)">
+      <path class="bow" d="M0 -150 Q-90 0 0 150"/>
+      <path class="string" d="M0 -150 L-34 0 L0 150"/>
+    </g>
+    <g class="arrow" transform="translate(205 470)">
+      <line x1="0" y1="0" x2="120" y2="0"/>
+      <polygon points="120,-9 146,0 120,9"/>
+    </g>
+  </svg>
+
+  <div class="brand"><div class="wrap"><b>Arjun the Archer</b><a href="#play">How to play</a></div></div>
+
+  <div class="wrap">
+    <h1>Dodge. Aim. Release.</h1>
+    <p class="lede">Step into Kurukshetra as Arjuna. Dodge the Kaurava army, stop to take aim, and let your arrows fly.</p>
+    <a class="btn" data-play href="#">Get it on Google Play</a>
+    <small>Free to play. Android.</small>
+  </div>
+</header>
+
+<section class="play" id="play">
+  <div class="wrap">
+    <h2>Move. Stop. Shoot.</h2>
+    <ol class="steps">
+      <li><div><strong>Move to dodge</strong><span>Drag your finger to slip past enemies and incoming arrows.</span></div></li>
+      <li><div><strong>Stop to shoot</strong><span>Lift your finger and Arjun fires at the nearest target.</span></div></li>
+      <li><div><strong>Choose an upgrade</strong><span>Each level-up offers new astras and boons. Build your own run.</span></div></li>
+      <li><div><strong>Face the bosses</strong><span>Survive each stage to reach the great warriors waiting at the end.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What’s inside</h2>
+    <div class="feat">
+      <div><h3>Roguelite runs</h3><p>No two runs play out the same. Pick upgrades and adapt on the fly.</p></div>
+      <div><h3>One-finger controls</h3><p>Easy to learn, tough to master.</p></div>
+      <div><h3>Epic boss fights</h3><p>Duel legendary warriors from the battlefield.</p></div>
+      <div><h3>Mythic stages</h3><p>Fight from Kurukshetra to the forests and peaks of the epic.</p></div>
+      <div><h3>Play anywhere</h3><p>Quick runs for any spare moment.</p></div>
+      <div><h3>Runs smoothly</h3><p>Optimized for a wide range of devices.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="astras">
+  <div class="wrap">
+    <h2>Divine astras</h2>
+    <ul>
+      <li><b>Agneyastra</b><span>Fire arrows that burn through enemy ranks.</span></li>
+      <li><b>Varunastra</b><span>Water arrows that slow and chill your foes.</span></li>
+      <li><b>Vayavyastra</b><span>Wind arrows that push enemies back.</span></li>
+      <li><b>Brahmastra</b><span>The ultimate weapon. Use it wisely.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Will your arrow find its mark?</h2>
+    <p>Pick up the Gandiva and fight your way through the war.</p>
+    <a class="btn" data-play href="#">Download Arjun the Archer</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MapXStudio. All rights reserved.</span>
+    <a id="pp" href="#">Privacy policy</a>
+  </div>
+</footer>
+
+<script>
+  // 1) Set these two links once:
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.mapxstudio.arjunthearcher";
+  var PRIVACY_URL = "https://cooluser69.github.io/pp/"; // replace with your Arjun the Archer privacy policy link
+  document.querySelectorAll("[data-play]").forEach(function(a){ a.href = PLAY_URL; });
+  document.getElementById("pp").href = PRIVACY_URL;
+
+  // 2) Respect reduced-motion: skip the background video.
+  var v = document.getElementById("bgvid");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.style.display = "none"; }
+  v.addEventListener("error", function(){ v.style.display = "none"; }, true);
+</script>
+</body>
+</html>
